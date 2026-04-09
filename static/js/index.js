@@ -134,6 +134,12 @@ $(document).ready(function() {
             logoImages[key] = img;
         });
 
+        const logoHeightMap = {
+            openai: 27,
+            gemini: 33,
+            default: 27
+        };
+
         const valueLabelPlugin = {
             id: 'valueLabelPlugin',
             afterDatasetsDraw(chart) {
@@ -151,10 +157,12 @@ $(document).ready(function() {
                     if (!item) return;
                     const logo = logoImages[item.logoKey];
                     if (logo && logo.complete) {
-                        const size = 22;
-                        const logoX = textX + 40;
-                        const logoY = bar.y - size / 2;
-                        ctx.drawImage(logo, logoX, logoY, size, size);
+                        const targetHeight = logoHeightMap[item.logoKey] || logoHeightMap.default;
+                        const aspectRatio = logo.naturalWidth / logo.naturalHeight || 1;
+                        const drawWidth = targetHeight * aspectRatio;
+                        const logoX = textX + 44;
+                        const logoY = bar.y - targetHeight / 2;
+                        ctx.drawImage(logo, logoX, logoY, drawWidth, targetHeight);
                     }
                 });
                 ctx.restore();
