@@ -1,5 +1,5 @@
-# MMT-Bench
-Homepage of MMT-Bench, A Multimodal MultiTask Benchmark for Comprehensive Evaluation of Large Vision-Language Models.
+# PolyReal
+Homepage of PolyReal, a benchmark for real-world polymer science workflows.
 
  This website is adapted from [MMMU](https://mmmu-benchmark.github.io/), [Nerfies](https://nerfies.github.io) and [MathVista](https://mathvista.github.io/).
 
